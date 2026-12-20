@@ -4,12 +4,12 @@ A Nix flake providing a Nixpkgs overlay for [Frigate](https://github.com/blakebl
 
 ## Outputs
 
-| Attribute                            | What you get                                                                                             |
-| ------------------------------------ | -------------------------------------------------------------------------------------------------------- |
-| `overlays.default`                   | An overlay that replaces `pkgs.frigate` with a build whose GenAI reviews are allowed to come back empty. |
-| `checks.<system>.frigate`            | The patched Frigate package, built to verify the overlay applies cleanly.                                |
-| `checks.<system>.formatting`         | The formatting check for this flake.                                                                     |
-| `formatter.<system>`                 | The formatter for this flake.                                                                            |
+| Attribute                    | What you get                                                                                             |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `overlays.default`           | An overlay that replaces `pkgs.frigate` with a build whose GenAI reviews are allowed to come back empty. |
+| `checks.<system>.frigate`    | The patched Frigate package, built to verify the overlay applies cleanly.                                |
+| `checks.<system>.formatting` | The formatting check for this flake.                                                                     |
+| `formatter.<system>`         | The formatter for this flake.                                                                            |
 
 ```nix
 nixpkgs.overlays = [ inputs.frigate.overlays.default ];
